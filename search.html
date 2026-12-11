@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>らでんを探せ</title>
+<title>かくれ人を探せ</title>
 <style>
   :root {
     --paper: #f8f1e7;
@@ -140,7 +140,7 @@
     <button class="round" id="btnRetry" aria-label="やり直し">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
     </button>
-    <h1>らでんを探せ</h1>
+    <h1>かくれ人を探せ</h1>
     <button class="round" id="btnMenu" aria-label="メニュー">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
     </button>
@@ -179,7 +179,7 @@
 <div class="veil on" id="howto">
   <div class="sheet">
     <h2>遊び方</h2>
-    <p>らでんがいると思うマスはダブルタップ。いないマスはタップか、なぞって×を付けます。らでんがいないマスにダブルタップすると、ライフが1つ減ります。3回でゲームオーバーです。<br><br>【推理モード】答えは必ず1通り。推理だけで全員見つけられます。<br><br>【試し押しモード】推理だけでは答えの候補が数通り残ります。答えは最初から1つに決まっています。どこを試せば一番絞れるかを考えれば、ミス2回以内で必ずクリアできます。</p>
+    <p>かくれ人がいると思うマスはダブルタップ。いないマスはタップか、なぞって×を付けます。かくれ人がいないマスにダブルタップすると、ライフが1つ減ります。3回でゲームオーバーです。<br><br>【推理モード】答えは必ず1通り。推理だけで全員見つけられます。<br><br>【試し押しモード】推理だけでは答えの候補が数通り残ります。答えは最初から1つに決まっています。どこを試せば一番絞れるかを考えれば、ミス2回以内で必ずクリアできます。</p>
     <button class="btn main" id="btnStart">はじめる</button>
   </div>
 </div>
@@ -211,7 +211,7 @@
 </div>
 
 <script>
-// らでんを探せ: 盤面生成＋論理ソルバー（ブラウザとnodeで共用）
+// かくれ人を探せ: 盤面生成＋論理ソルバー（ブラウザとnodeで共用）
 // 盤面は「推理だけで最後まで解ける」ものだけを採用する。
 // 推理で全員の位置が確定する＝解は必ず一通り。
 
@@ -261,7 +261,7 @@ function createPuzzleEngine(N) {
     return pos; // pos[r] = col
   }
 
-  // ---- 色分け（各らでんのマスから領域を成長させる）----
+  // ---- 色分け（各かくれ人のマスから領域を成長させる）----
   function randomRegions(pos) {
     const reg = new Int16Array(NN).fill(-1);
     const weight = [];
