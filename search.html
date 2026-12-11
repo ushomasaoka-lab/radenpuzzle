@@ -77,17 +77,17 @@
   .grid.tight { gap: 2px; padding: 2px; }
   .sq {
     position: relative; border-radius: 6px; min-width: 0; min-height: 0;
-    display: grid; place-items: center; overflow: hidden;
+    aspect-ratio: 1; overflow: hidden;
     box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.13);
   }
   .grid.tight .sq { border-radius: 4px; }
-  .sq svg { width: 70%; height: 70%; pointer-events: none; }
-  .sq.found svg { width: 84%; height: 84%; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3)); }
+  .sq svg { position: absolute; inset: 15%; width: 70%; height: 70%; pointer-events: none; }
+  .sq.found svg { inset: 8%; width: 84%; height: 84%; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3)); }
   .sq.reveal::after {
     content: ""; position: absolute; inset: 2px; border-radius: 5px;
     border: 2px dashed rgba(255, 255, 255, 0.95);
   }
-  .sq.reveal svg { width: 78%; height: 78%; opacity: 0.9; }
+  .sq.reveal svg { inset: 11%; width: 78%; height: 78%; opacity: 0.9; }
   .sq.miss { box-shadow: inset 0 0 0 3px var(--vermilion); animation: shake 0.3s; }
   @keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 
@@ -799,6 +799,7 @@ function createProbeTools(N) {
   function buildGrid() {
     const n = game.n;
     gridEl.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+    gridEl.style.gridTemplateRows = `repeat(${n}, minmax(0, 1fr))`;
     gridEl.classList.toggle("tight", n >= 10);
     gridEl.innerHTML = "";
     squares = [];
